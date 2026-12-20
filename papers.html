@@ -6,10 +6,14 @@
   <title>Papers — Yifei Luo</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    main { padding-top: clamp(36px, 4vw, 56px); }
+    main { padding-top: clamp(36px, 4vw, 56px); margin-bottom: 64px; }
 
     .paper {
-      margin: 28px 0 64px;
+      display: grid;
+      grid-template-columns: minmax(205px, 28%) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 48px);
+      margin-top: 28px;
       padding: clamp(20px, 3vw, 32px);
       border: 1px solid var(--line);
       border-radius: 14px;
@@ -19,6 +23,32 @@
       line-height: 1.55;
     }
 
+    .paper + .paper { margin-top: 20px; }
+    .teaser {
+      margin: 0;
+      text-align: center;
+      font-size: .79rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .teaser img, .preview img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .teaser > a { display: block; cursor: zoom-in; }
+    .teaser img { max-height: 205px; }
+    .teaser figcaption { margin-top: 10px; }
+    dialog.preview { width: min(1050px, 94vw); }
+    .preview img { padding: 16px; max-height: 75vh; }
+
+    @media (max-width: 720px) {
+      .paper { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      .teaser img { max-height: 170px; }
+    }
+
     .paper h2 {
       margin: 6px 0 12px;
       color: var(--ink);
@@ -26,11 +56,13 @@
       font-size: clamp(1.45rem, 2.45vw, 1.85rem);
       font-weight: 500;
       line-height: 1.16;
-      text-wrap: balance;
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
     }
 
-    .paper p {
-      margin: 0;
+    .paper .paper-topics {
+      margin-top: 10px;
+      font-size: .89rem;
       color: var(--muted);
     }
 
@@ -186,18 +218,45 @@
       <a href="index.html#activities">Activities</a>
       <a href="index.html#news">News</a>
       <a href="papers.html" aria-current="page">Papers</a>
-      <a href="index.html#moments">Life log</a>
     </nav>
   </header>
   <main class="container">
     <h1>Papers</h1>
+    <article class="paper" id="droneaudionet">
+      <figure class="teaser">
+        <a href="assets/papers/blind-drone.jpg" aria-label="Enlarge the Blind Drone project figure" aria-haspopup="dialog">
+          <img src="assets/papers/blind-drone.jpg" width="1170" height="1136" alt="The Blind Drone project detects human sounds in audio recorded from a drone." />
+        </a>
+        <figcaption>Project image from <a href="https://ahlab.org/projects/blind-drone/">Augmented Human Lab</a></figcaption>
+      </figure>
+      <div>
+        <p class="paper-venue">arXiv preprint · 2026</p>
+        <h2><a href="https://arxiv.org/abs/2608.00875" target="_blank" rel="noopener noreferrer">DRONEAUDIONET: Noise Suppression for Drone Audition-based Search and Rescue</a></h2>
+        <p>Chitralekha Gupta, Soundarya Ramesh, <strong>Yifei Luo</strong>, Suranga Nanayakkara</p>
+        <p class="paper-topics">Drone audition · Noise suppression · Search and rescue</p>
+        <div class="paper-actions">
+          <a href="https://arxiv.org/abs/2608.00875" target="_blank" rel="noopener noreferrer">Read preprint</a>
+          <button type="button" class="is-cite" aria-haspopup="dialog" hidden>Cite</button>
+        </div>
+      </div>
+    </article>
+
     <article class="paper" id="autopilot">
-      <p class="paper-venue">CHI Extended Abstracts · 2026</p>
-      <h2>Interrupting Autopilot: Evaluating Sensory Interventions for Momentary Self-Regulation</h2>
-      <p>Dinithi Dissanayake, Muftee Mysan, <strong>Yifei Luo</strong>, Timothy Antoni, Peter Cleveland, Prasanth Sasikumar, Suranga Nanayakkara</p>
-      <div class="paper-actions">
-        <a href="https://dl.acm.org/doi/full/10.1145/3772363.3798497" target="_blank" rel="noopener noreferrer">Read paper</a>
-        <button type="button" class="is-cite" aria-haspopup="dialog" hidden>Cite</button>
+      <figure class="teaser">
+        <a href="assets/papers/autopilot.jpg" aria-label="Enlarge the Interrupting Autopilot figure" aria-haspopup="dialog">
+          <img src="assets/papers/autopilot.jpg" width="1322" height="870" alt="Vibration, sound, heat and cold applied at the neck or ear during phone use." />
+        </a>
+        <figcaption>Project image from <a href="https://ahlab.org/projects/autopilot/">Augmented Human Lab</a></figcaption>
+      </figure>
+      <div>
+        <p class="paper-venue">CHI Extended Abstracts · 2026</p>
+        <h2><a href="https://dl.acm.org/doi/full/10.1145/3772363.3798497" target="_blank" rel="noopener noreferrer">Interrupting Autopilot: Evaluating Sensory Interventions for Momentary Self-Regulation</a></h2>
+        <p>Dinithi Dissanayake, Muftee Mysan, <strong>Yifei Luo</strong>, Timothy Antoni, Peter Cleveland, Prasanth Sasikumar, Suranga Nanayakkara</p>
+        <p class="paper-topics">Human–computer interaction · Sensory interventions · Self-regulation</p>
+        <div class="paper-actions">
+          <a href="https://dl.acm.org/doi/full/10.1145/3772363.3798497" target="_blank" rel="noopener noreferrer">Read paper</a>
+          <button type="button" class="is-cite" aria-haspopup="dialog" hidden>Cite</button>
+        </div>
       </div>
     </article>
   </main>
@@ -206,9 +265,18 @@
     <a href="mailto:yifei.luo@rwth-aachen.de">yifei.luo@rwth-aachen.de</a>
   </footer>
 
+  <dialog class="modal preview" aria-labelledby="preview-title">
+    <div class="modal-header">
+      <h2 id="preview-title" class="modal-title"></h2>
+      <form method="dialog">
+        <button type="submit" class="modal-close" autofocus>Close</button>
+      </form>
+    </div>
+  </dialog>
+
   <dialog id="citeModal" class="modal" aria-labelledby="citeModalTitle">
     <div class="modal-header">
-      <h2 id="citeModalTitle" class="modal-title">Cite Interrupting Autopilot</h2>
+      <h2 id="citeModalTitle" class="modal-title"></h2>
       <form method="dialog">
         <button type="submit" class="modal-close" autofocus>Close</button>
       </form>
@@ -218,12 +286,19 @@
 
   <script type="module">
     const citations = {
-      bibtex:
-        "@inproceedings{dissanayake2026interrupting,\n  title={Interrupting Autopilot: Evaluating Sensory Interventions for Momentary Self-Regulation},\n  author={Dissanayake, Dinithi and Mysan, Muftee and Luo, Yifei and Antoni, Timothy and Cleveland, Peter and Sasikumar, Prasanth and Nanayakkara, Suranga},\n  booktitle={Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems},\n  pages={1--6},\n  year={2026},\n  publisher={Association for Computing Machinery},\n  address={New York, NY, USA},\n  doi={10.1145/3772363.3798497},\n  url={https://dl.acm.org/doi/10.1145/3772363.3798497}\n}",
-      apa:
-        "Dissanayake, D., Mysan, M., Luo, Y., Antoni, T., Cleveland, P., Sasikumar, P., & Nanayakkara, S. (2026). Interrupting Autopilot: Evaluating Sensory Interventions for Momentary Self-Regulation. In Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems (pp. 1–6). Association for Computing Machinery. https://doi.org/10.1145/3772363.3798497",
-      ieee:
-        "D. Dissanayake, M. Mysan, Y. Luo, T. Antoni, P. Cleveland, P. Sasikumar, and S. Nanayakkara, “Interrupting Autopilot: Evaluating Sensory Interventions for Momentary Self-Regulation,” in Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems, 2026, pp. 1–6, doi: 10.1145/3772363.3798497.",
+      droneaudionet: {
+        bibtex: "@misc{gupta2026droneaudionet,\n  title={{DRONEAUDIONET}: Noise Suppression for Drone Audition-based Search and Rescue},\n  author={Gupta, Chitralekha and Ramesh, Soundarya and Luo, Yifei and Nanayakkara, Suranga},\n  year={2026},\n  eprint={2608.00875},\n  archivePrefix={arXiv},\n  primaryClass={cs.SD},\n  doi={10.48550/arXiv.2608.00875},\n  url={https://arxiv.org/abs/2608.00875}\n}",
+        apa: "Gupta, C., Ramesh, S., Luo, Y., & Nanayakkara, S. (2026). DRONEAUDIONET: Noise suppression for drone audition-based search and rescue [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2608.00875",
+        ieee: "C. Gupta, S. Ramesh, Y. Luo, and S. Nanayakkara, “DRONEAUDIONET: Noise suppression for drone audition-based search and rescue,” 2026, arXiv:2608.00875, doi: 10.48550/arXiv.2608.00875.",
+      },
+      autopilot: {
+        bibtex:
+          "@inproceedings{dissanayake2026interrupting,\n  title={Interrupting Autopilot: Evaluating Sensory Interventions for Momentary Self-Regulation},\n  author={Dissanayake, Dinithi and Mysan, Muftee and Luo, Yifei and Antoni, Timothy and Cleveland, Peter and Sasikumar, Prasanth and Nanayakkara, Suranga},\n  booktitle={Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems},\n  pages={1--6},\n  year={2026},\n  publisher={Association for Computing Machinery},\n  address={New York, NY, USA},\n  doi={10.1145/3772363.3798497},\n  url={https://dl.acm.org/doi/10.1145/3772363.3798497}\n}",
+        apa:
+          "Dissanayake, D., Mysan, M., Luo, Y., Antoni, T., Cleveland, P., Sasikumar, P., & Nanayakkara, S. (2026). Interrupting Autopilot: Evaluating Sensory Interventions for Momentary Self-Regulation. In Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems (pp. 1–6). Association for Computing Machinery. https://doi.org/10.1145/3772363.3798497",
+        ieee:
+          "D. Dissanayake, M. Mysan, Y. Luo, T. Antoni, P. Cleveland, P. Sasikumar, and S. Nanayakkara, “Interrupting Autopilot: Evaluating Sensory Interventions for Momentary Self-Regulation,” in Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems, 2026, pp. 1–6, doi: 10.1145/3772363.3798497.",
+      },
     };
 
     function createEl(tag, className) {
@@ -286,23 +361,42 @@
 
     const modal = document.getElementById("citeModal");
     const body = document.getElementById("citeModalBody");
-    mountCiteRow(body, "BibTeX", citations.bibtex);
-    mountCiteRow(body, "APA", citations.apa);
-    mountCiteRow(body, "IEEE", citations.ieee);
-    const citeButton = document.querySelector(".is-cite");
-    citeButton.hidden = false;
-    citeButton.addEventListener("click", () => {
-      modal.showModal();
-      modal.scrollTop = 0;
-    });
+    const preview = document.querySelector(".preview");
+    for (const paper of document.querySelectorAll(".paper")) {
+      const shortTitle = paper.querySelector("h2").textContent.split(":")[0];
+      const citeButton = paper.querySelector(".is-cite");
+      citeButton.hidden = false;
+      citeButton.setAttribute("aria-label", "Cite " + shortTitle);
+      citeButton.addEventListener("click", () => {
+        const formats = citations[paper.id];
+        document.getElementById("citeModalTitle").textContent = "Cite " + shortTitle;
+        body.replaceChildren();
+        mountCiteRow(body, "BibTeX", formats.bibtex);
+        mountCiteRow(body, "APA", formats.apa);
+        mountCiteRow(body, "IEEE", formats.ieee);
+        modal.showModal();
+        modal.scrollTop = 0;
+      });
 
-    modal.addEventListener("click", (event) => {
-      if (event.target !== modal) return;
-      const rect = modal.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
-    });
+      paper.querySelector(".teaser > a").addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        document.getElementById("preview-title").textContent = shortTitle;
+        preview.querySelector("img")?.remove();
+        preview.append(paper.querySelector("img").cloneNode());
+        preview.showModal();
+        preview.scrollTop = 0;
+      });
+    }
+
+    for (const dialog of [modal, preview]) {
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      });
+    }
   </script>
 </body>
 </html>
-
