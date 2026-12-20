@@ -100,7 +100,7 @@ ul { padding: 0; list-style: none; }
 }
 .bio p { font-size: clamp(1rem, 1.35vw, 1.12rem); line-height: 1.63; }
 .bio p + p { margin-top: .85em; }
-.bio p a, .news-list a, #moments a {
+.bio p a, .news-list a {
   font-weight: 540;
   color: var(--accent);
   text-decoration: underline;
@@ -108,7 +108,7 @@ ul { padding: 0; list-style: none; }
   text-decoration-thickness: 1px;
   text-underline-offset: .17em;
 }
-.bio p a:hover, .news-list a:hover, #moments a:hover { text-decoration-color: currentColor; }
+.bio p a:hover, .news-list a:hover { text-decoration-color: currentColor; }
 .phd { font-weight: 510; color: var(--ink); }
 .phd strong {
   font-weight: 680;
@@ -170,7 +170,7 @@ ul { padding: 0; list-style: none; }
 .activity-card small { margin: 20px 21px 0; color: var(--muted); font-size: .83rem; font-weight: 480; }
 .activity-card h3 { margin: 7px 21px; font-size: 1.28rem; line-height: 1.25; letter-spacing: -.035em; font-weight: 640; }
 .activity-card p { margin: 0 21px 18px; font-size: .96rem; line-height: 1.55; }
-.activity-card span { margin: auto 21px 20px; font-weight: 600; font-size: .9rem; color: var(--accent); }
+.activity-card > span { margin: auto 21px 20px; font-weight: 600; font-size: .9rem; color: var(--accent); }
 
 .news-list { margin-top: 10px; }
 .news-list li {
@@ -182,7 +182,16 @@ ul { padding: 0; list-style: none; }
 }
 .news-list li + li { border-top: 1px solid var(--line); }
 .news-list time { font-size: .93rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-#moments p { margin-top: 16px; }
+
+/* Personal entries use the same scroller in a smaller, quieter layout. */
+#moments h2 { font-size: 2rem; }
+#moments .activity-heading { margin-bottom: 14px; }
+#moments .activities-scroll { gap: 16px; }
+#moments .activity-card { flex-basis: min(320px, 88%); background: transparent; }
+#moments h3 { font-size: 1.1rem; margin-bottom: 15px; }
+#moments h3 span { margin-left: .3em; font-size: .9rem; font-weight: 400; color: var(--muted); }
+#moments .activity-card > span { font-size: .87rem; font-weight: 500; color: var(--muted); }
+#moments .activity-card:hover > span { color: var(--accent); }
 @media (max-width: 1000px) {
   .container { width: 90%; }
   .intro { gap: 6%; grid-template-columns: 35% 1fr; }

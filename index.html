@@ -65,12 +65,12 @@
     <section id="activities" class="section" aria-labelledby="activity-title">
       <div class="activity-heading">
         <h2 id="activity-title">Activities</h2>
-        <div>
+        <div class="controls" hidden>
           <button type="button" aria-label="Previous activity">←</button>
           <button type="button" aria-label="Next activity">→</button>
         </div>
       </div>
-      <div class="activities-scroll" tabindex="0" aria-label="SeEars activities">
+      <div class="activities-scroll" role="group" aria-label="Activities">
         <a class="activity-card" href="https://www.linkedin.com/posts/icchallenge_icchallenge-icchallenge24-artificialintelligence-activity-7234084779367763969-tma1" target="_blank" rel="noopener noreferrer">
           <img src="assets/activities/ICC_Idiap.jpg" alt="Team SeEars at the Idiap Create Challenge" style="object-position: center 30%" />
           <small>Aug 2024 · Martigny, Switzerland</small>
@@ -94,23 +94,6 @@
         </a>
       </div>
     </section>
-    <script>
-      const row = document.querySelector(".activities-scroll");
-      const [prev, next] = document.querySelectorAll(".activity-heading button");
-      function slide(direction) {
-        const [first, second] = row.children;
-        row.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
-      }
-      function updateControls() {
-        prev.disabled = row.scrollLeft <= 1;
-        next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
-      }
-      prev.addEventListener("click", () => slide(-1));
-      next.addEventListener("click", () => slide(1));
-      row.addEventListener("scroll", updateControls, { passive: true });
-      new ResizeObserver(updateControls).observe(row);
-      updateControls();
-    </script>
 
     <section id="news" class="section">
       <h2>News</h2>
@@ -124,11 +107,21 @@
       </ul>
     </section>
 
-    <section id="moments" class="section">
-      <h2>Life log</h2>
-      <p>Outside the lab, I play the pipa (<span lang="zh-Hans">琵琶</span>), a four-stringed Chinese lute.
-        <a href="https://www.instagram.com/p/DeXcncfAFYR/" target="_blank" rel="noopener noreferrer">Watch me play on Instagram ↗</a>
-      </p>
+    <section id="moments" class="section" aria-labelledby="life-title">
+      <div class="activity-heading">
+        <h2 id="life-title">Life log</h2>
+        <div class="controls" hidden>
+          <button type="button" aria-label="Previous life log entry">←</button>
+          <button type="button" aria-label="Next life log entry">→</button>
+        </div>
+      </div>
+      <div class="activities-scroll" role="group" aria-label="Personal moments">
+        <a class="activity-card" href="https://www.instagram.com/p/DeXcncfAFYR/" target="_blank" rel="noopener noreferrer">
+          <small>Music</small>
+          <h3>Playing the pipa <span lang="zh-Hans">琵琶</span></h3>
+          <span>Watch on Instagram ↗</span>
+        </a>
+      </div>
     </section>
   </main>
 
@@ -136,5 +129,32 @@
     <span>© Yifei Luo</span>
     <a href="mailto:yifei.luo@rwth-aachen.de">yifei.luo@rwth-aachen.de</a>
   </footer>
+
+  <script>
+    for (const row of document.querySelectorAll(".activities-scroll")) {
+      const controls = row.closest("section").querySelector(".controls");
+      const [prev, next] = controls.children;
+
+      function slide(direction) {
+        const [first, second] = row.children;
+        if (second) row.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
+      }
+
+      function updateControls() {
+        const end = row.scrollWidth - row.clientWidth;
+        controls.hidden = end <= 1;
+        row.tabIndex = controls.hidden ? -1 : 0;
+        prev.disabled = row.scrollLeft <= 1;
+        next.disabled = row.scrollLeft >= end - 1;
+      }
+
+      prev.addEventListener("click", () => slide(-1));
+      next.addEventListener("click", () => slide(1));
+      row.addEventListener("scroll", updateControls, { passive: true });
+      new ResizeObserver(updateControls).observe(row);
+      new MutationObserver(updateControls).observe(row, { childList: true });
+      updateControls();
+    }
+  </script>
 </body>
 </html>
